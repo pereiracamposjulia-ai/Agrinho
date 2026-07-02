@@ -1,0 +1,844 @@
+/* =========================================================
+   AGRO FORTE, FUTURO SUSTENTÁVEL - Agrinho 2026
+   Estilo: escuro, moderno e com muitas animações
+   ========================================================= */
+
+/* ---------- VARIÁVEIS DE COR (paleta escura + verde) ---------- */
+:root {
+  --fundo: #0a0f0d;            /* fundo principal bem escuro */
+  --fundo-alt: #101815;        /* fundo das seções alternadas */
+  --cartao: #141d19;           /* fundo dos cartões */
+  --cartao-borda: #1f2d27;     /* borda sutil */
+  --verde: #3ddc84;            /* verde neon principal */
+  --verde-escuro: #1c8f52;     /* verde mais fechado */
+  --verde-claro: #7bffb0;      /* verde claro para brilhos */
+  --dourado: #e8c86a;          /* acento dourado (grãos/sol) */
+  --texto: #e8f2ee;            /* texto principal claro */
+  --texto-suave: #9db3aa;      /* texto secundário */
+  --sombra: rgba(0, 0, 0, 0.45);
+  --brilho-verde: rgba(61, 220, 132, 0.35);
+}
+
+/* ---------- RESET BÁSICO ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* rolagem suave ao clicar no menu */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Fundo com um leve degradê e "luzes" verdes */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(61, 220, 132, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(28, 143, 82, 0.10), transparent 45%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+h1, h2, h3 {
+  font-family: "Merriweather", serif;
+  line-height: 1.3;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- CONTAINER CENTRAL ---------- */
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   ANIMAÇÕES REUTILIZÁVEIS (keyframes)
+   ========================================================= */
+@keyframes surgirDeBaixo {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes surgirEscala {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes brilhoPulsar {
+  0%, 100% { box-shadow: 0 0 20px var(--brilho-verde); }
+  50%      { box-shadow: 0 0 40px var(--brilho-verde); }
+}
+
+@keyframes girarBorda {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradienteMover {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================================
+   CABEÇALHO E MENU
+   ========================================================= */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 15, 13, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cartao-borda);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* classe adicionada pelo JavaScript quando rolamos a página */
+.cabecalho.rolado {
+  background: rgba(10, 15, 13, 0.95);
+  box-shadow: 0 6px 25px var(--sombra);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.logo-icone {
+  font-size: 1.6rem;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+.logo-texto strong {
+  color: var(--verde);
+}
+
+/* Menu de navegação */
+.menu {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.menu a {
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--verde);
+}
+
+/* linha animada embaixo do link */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--verde);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* Botão hambúrguer (aparece só no celular) */
+.menu-botao {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-botao span {
+  width: 26px;
+  height: 3px;
+  background: var(--texto);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* animação do hambúrguer virando "X" (classe ativa vem do JS) */
+.menu-botao.ativo span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-botao.ativo span:nth-child(2) {
+  opacity: 0;
+}
+.menu-botao.ativo span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =========================================================
+   SEÇÃO INICIAL (HERO)
+   ========================================================= */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-conteudo {
+  animation: surgirDeBaixo 1s ease both;
+}
+
+.hero-titulo {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  margin-bottom: 1.5rem;
+  /* texto com degradê verde animado */
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro), var(--dourado), var(--verde));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradienteMover 6s linear infinite;
+}
+
+.hero-subtitulo {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  color: var(--texto-suave);
+}
+
+.hero-botoes {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+.botao {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.botao-principal {
+  background: linear-gradient(120deg, var(--verde-escuro), var(--verde));
+  color: #06120c;
+}
+
+.botao-principal:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px var(--brilho-verde);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--verde);
+  border-color: var(--verde);
+}
+
+.botao-secundario:hover {
+  transform: translateY(-4px);
+  background: var(--verde);
+  color: #06120c;
+  box-shadow: 0 10px 30px var(--brilho-verde);
+}
+
+/* =========================================================
+   SEÇÕES GERAIS
+   ========================================================= */
+.secao {
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.secao-alternativa {
+  background: var(--fundo-alt);
+}
+
+.secao-titulo {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+/* linha decorativa embaixo do título */
+.secao-titulo::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 1rem auto 0;
+  background: linear-gradient(90deg, var(--verde), var(--dourado));
+  border-radius: 4px;
+}
+
+.secao-intro {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3rem;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.secao-texto {
+  max-width: 850px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.secao-texto strong {
+  color: var(--verde);
+}
+
+/* =========================================================
+   CARTÕES (tema e tecnologia)
+   ========================================================= */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* brilho que passa por cima do cartão no hover */
+.cartao::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(61, 220, 132, 0.12), transparent);
+  transition: left 0.6s ease;
+}
+
+.cartao:hover::before {
+  left: 100%;
+}
+
+.cartao:hover {
+  transform: translateY(-10px);
+  border-color: var(--verde);
+  box-shadow: 0 15px 40px var(--sombra);
+}
+
+.cartao-icone {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  transition: transform 0.35s ease;
+}
+
+.cartao:hover .cartao-icone {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.cartao h3 {
+  color: var(--verde);
+  margin-bottom: 0.8rem;
+  font-size: 1.25rem;
+}
+
+.cartao p {
+  color: var(--texto-suave);
+  font-size: 0.98rem;
+}
+
+/* =========================================================
+   PRÁTICAS SUSTENTÁVEIS
+   ========================================================= */
+.lista-praticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.pratica {
+  background: var(--cartao);
+  border-left: 4px solid var(--verde);
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pratica:hover {
+  transform: translateX(8px);
+  border-left-color: var(--dourado);
+  box-shadow: 0 10px 30px var(--sombra);
+}
+
+.pratica h3 {
+  color: var(--texto);
+  margin-bottom: 0.7rem;
+  font-size: 1.2rem;
+}
+
+.pratica p {
+  color: var(--texto-suave);
+  font-size: 0.98rem;
+}
+
+/* =========================================================
+   DESTAQUES DO PARANÁ
+   ========================================================= */
+.destaques-parana {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.destaque {
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 16px;
+  padding: 1.8rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destaque:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 35px var(--sombra);
+}
+
+.destaque h3 {
+  color: var(--dourado);
+  margin-bottom: 0.7rem;
+  font-size: 1.2rem;
+}
+
+.destaque p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Citação em destaque */
+.citacao {
+  margin: 3.5rem auto 0;
+  max-width: 800px;
+  text-align: center;
+  font-family: "Merriweather", serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--texto);
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(61, 220, 132, 0.08), rgba(28, 143, 82, 0.05));
+  border: 1px solid var(--cartao-borda);
+  position: relative;
+}
+
+.citacao::before {
+  content: "\201C";
+  font-size: 4rem;
+  color: var(--verde);
+  line-height: 0;
+  position: relative;
+  top: 1rem;
+}
+
+/* =========================================================
+   CONTADORES (números animados)
+   ========================================================= */
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.contador {
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 18px;
+  padding: 2rem 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contador:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px var(--brilho-verde);
+}
+
+.contador-numero,
+.contador-simbolo {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  font-family: "Merriweather", serif;
+  color: var(--verde);
+}
+
+.contador-texto {
+  margin-top: 0.8rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   CURIOSIDADES
+   ========================================================= */
+.curiosidades {
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 18px;
+  padding: 2.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.curiosidades h3 {
+  color: var(--verde);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.lista-curiosidades li {
+  padding: 0.9rem 0 0.9rem 2rem;
+  position: relative;
+  color: var(--texto-suave);
+  border-bottom: 1px solid var(--cartao-borda);
+}
+
+.lista-curiosidades li:last-child {
+  border-bottom: none;
+}
+
+/* marcador em forma de folha/seta */
+.lista-curiosidades li::before {
+  content: "\1F343";
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+}
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+.quiz {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 20px;
+  padding: 2.5rem;
+  animation: brilhoPulsar 4s ease-in-out infinite;
+}
+
+.quiz-pergunta p {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.8rem;
+  color: var(--texto);
+}
+
+.quiz-opcoes {
+  display: grid;
+  gap: 1rem;
+}
+
+.quiz-opcao {
+  background: var(--fundo-alt);
+  border: 2px solid var(--cartao-borda);
+  color: var(--texto);
+  padding: 1rem 1.3rem;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.quiz-opcao:hover {
+  border-color: var(--verde);
+  transform: translateX(6px);
+}
+
+/* classes aplicadas pelo JavaScript ao responder */
+.quiz-opcao.correta {
+  background: rgba(61, 220, 132, 0.2);
+  border-color: var(--verde);
+  color: var(--verde-claro);
+}
+
+.quiz-opcao.errada {
+  background: rgba(220, 61, 61, 0.15);
+  border-color: #dc3d3d;
+  color: #ff9c9c;
+}
+
+.quiz-rodape {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.quiz-resultado {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  min-height: 1.5rem;
+  color: var(--dourado);
+}
+
+/* =========================================================
+   FORMULÁRIO DE CONTATO
+   ========================================================= */
+.formulario {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--cartao);
+  border: 1px solid var(--cartao-borda);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.campo {
+  margin-bottom: 1.5rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--fundo-alt);
+  border: 2px solid var(--cartao-borda);
+  border-radius: 12px;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 4px var(--brilho-verde);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.formulario-aviso {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 600;
+  min-height: 1.4rem;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape {
+  background: var(--fundo-alt);
+  border-top: 1px solid var(--cartao-borda);
+  padding: 3.5rem 0 0;
+}
+
+.rodape-conteudo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.rodape-coluna h3 {
+  color: var(--verde);
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.rodape-coluna p,
+.rodape-coluna li {
+  color: var(--texto-suave);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.rodape-coluna a {
+  transition: color 0.3s ease;
+}
+
+.rodape-coluna a:hover {
+  color: var(--verde);
+}
+
+.rodape-final {
+  text-align: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--cartao-borda);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   BOTÃO VOLTAR AO TOPO
+   ========================================================= */
+.voltar-topo {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(120deg, var(--verde-escuro), var(--verde));
+  color: #06120c;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.35s ease;
+  z-index: 999;
+}
+
+/* classe ativa vem do JavaScript */
+.voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.voltar-topo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px var(--brilho-verde);
+}
+
+/* =========================================================
+   ANIMAÇÃO DE ENTRADA (usada pelo JavaScript com scroll)
+   ========================================================= */
+.animar {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVO (celular e tablet)
+   ========================================================= */
+@media (max-width: 850px) {
+  /* mostra o botão hambúrguer */
+  .menu-botao {
+    display: flex;
+  }
+
+  /* menu vira uma coluna que desliza de cima */
+  .navegacao {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 15, 13, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cartao-borda);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  /* classe aberta vem do JavaScript */
+  .navegacao.aberto {
+    max-height: 400px;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 5%;
+  }
+
+  .menu li {
+    border-bottom: 1px solid var(--cartao-borda);
+  }
+
+  .menu a {
+    display: block;
+    padding: 1rem 0;
+  }
+
+  .hero-botoes {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .botao {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}

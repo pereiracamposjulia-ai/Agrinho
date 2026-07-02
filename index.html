@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Site educativo sobre agricultura forte e sustentável no Paraná - Projeto Agrinho 2026. Tema: Agro forte, futuro sustentável." />
+  <meta name="keywords"
+    content="Agrinho, agronegócio, sustentabilidade, agricultura, Paraná, meio ambiente, campo, 2026" />
+  <meta name="author" content="Aluno do Ensino Médio - Agrinho 2026" />
+  <title>Agro Forte, Futuro Sustentável | Agrinho 2026</title>
+
+  <!-- Aqui vamos ligar o CSS que te enviarei depois -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fonte do Google Fonts (opcional, deixa o site mais bonito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ==================== CABEÇALHO E MENU ==================== -->
+  <header class="cabecalho" id="topo">
+    <div class="container cabecalho-conteudo">
+      <a href="#topo" class="logo">
+        <span class="logo-icone" aria-hidden="true">&#127793;</span>
+        <span class="logo-texto">Agro <strong>Sustentável</strong></span>
+      </a>
+
+      <!-- Botão do menu para celular (o JavaScript vai controlar isso) -->
+      <button class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navegacao" id="navegacao">
+        <ul class="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#tema">O Tema</a></li>
+          <li><a href="#praticas">Práticas Sustentáveis</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a href="#parana">Agro no Paraná</a></li>
+          <li><a href="#dados">Dados</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== SEÇÃO INICIAL (HERO) ==================== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-conteudo">
+      <h1 class="hero-titulo">Agro Forte, Futuro Sustentável</h1>
+      <p class="hero-subtitulo">
+        Como a união entre o campo, a tecnologia e o cuidado com o meio ambiente
+        constrói um amanhã mais verde e próspero para o Paraná e para o mundo.
+      </p>
+      <div class="hero-botoes">
+        <a href="#tema" class="botao botao-principal">Conheça o Tema</a>
+        <a href="#quiz" class="botao botao-secundario">Teste seus conhecimentos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE O TEMA ==================== -->
+  <section class="secao" id="tema">
+    <div class="container">
+      <h2 class="secao-titulo">O que significa "Agro Forte, Futuro Sustentável"?</h2>
+      <p class="secao-intro">
+        O tema representa a ideia de que um agronegócio forte e produtivo só tem
+        futuro se for também sustentável. Ou seja, produzir alimentos, fibras e
+        energia sem esgotar os recursos naturais, respeitando o solo, a água,
+        as florestas e as pessoas que vivem no campo.
+      </p>
+
+      <div class="cartoes">
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#128176;</div>
+          <h3>Sustentabilidade Econômica</h3>
+          <p>
+            Garantir que o produtor rural tenha renda justa e que a atividade
+            agrícola seja lucrativa a longo prazo, gerando empregos e movimentando
+            a economia das cidades e do país.
+          </p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#127757;</div>
+          <h3>Sustentabilidade Ambiental</h3>
+          <p>
+            Preservar o meio ambiente usando os recursos naturais de forma
+            consciente: proteger nascentes, evitar desmatamento, reduzir o uso de
+            agrotóxicos e cuidar da biodiversidade.
+          </p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#129309;</div>
+          <h3>Sustentabilidade Social</h3>
+          <p>
+            Valorizar o trabalhador do campo, oferecer educação, saúde e
+            qualidade de vida para as famílias rurais e combater o trabalho
+            precário e a desigualdade.
+          </p>
+        </article>
+      </div>
+
+      <p class="secao-texto">
+        Esses três pilares — <strong>econômico</strong>, <strong>ambiental</strong>
+        e <strong>social</strong> — formam o chamado "tripé da sustentabilidade".
+        Um agro verdadeiramente forte é aquele que equilibra os três, produzindo
+        muito, poluindo pouco e cuidando das pessoas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PRÁTICAS SUSTENTÁVEIS ==================== -->
+  <section class="secao secao-alternativa" id="praticas">
+    <div class="container">
+      <h2 class="secao-titulo">Práticas Sustentáveis no Campo</h2>
+      <p class="secao-intro">
+        O agricultor moderno usa técnicas que aumentam a produção e, ao mesmo
+        tempo, protegem a natureza. Conheça algumas das principais:
+      </p>
+
+      <div class="lista-praticas">
+        <div class="pratica">
+          <h3>&#127806; Rotação de Culturas</h3>
+          <p>
+            Consiste em alternar diferentes plantas na mesma área ao longo do
+            tempo. Isso evita o esgotamento do solo, controla pragas naturalmente
+            e mantém a terra fértil por mais tempo.
+          </p>
+        </div>
+
+        <div class="pratica">
+          <h3>&#127794; Plantio Direto</h3>
+          <p>
+            Técnica em que se planta sobre a palha da colheita anterior, sem
+            revirar o solo. Reduz a erosão, mantém a umidade e diminui a emissão
+            de gases do efeito estufa. O Paraná foi pioneiro nessa técnica!
+          </p>
+        </div>
+
+        <div class="pratica">
+          <h3>&#128167; Uso Racional da Água</h3>
+          <p>
+            Sistemas de irrigação por gotejamento e o reaproveitamento da água
+            evitam o desperdício desse recurso tão precioso, essencial para toda
+            a produção de alimentos.
+          </p>
+        </div>
+
+        <div class="pratica">
+          <h3>&#128029; Controle Biológico de Pragas</h3>
+          <p>
+            Em vez de usar apenas venenos, o produtor utiliza insetos e organismos
+            que combatem naturalmente as pragas, reduzindo o uso de agrotóxicos e
+            protegendo a saúde de todos.
+          </p>
+        </div>
+
+        <div class="pratica">
+          <h3>&#9827; Adubação Orgânica</h3>
+          <p>
+            O uso de compostos naturais, esterco e restos de plantas devolve
+            nutrientes ao solo sem contaminar o ambiente, criando um ciclo
+            saudável de produção.
+          </p>
+        </div>
+
+        <div class="pratica">
+          <h3>&#127795; Recuperação de Áreas Degradadas</h3>
+          <p>
+            Recompor florestas ao redor de rios (matas ciliares) e recuperar
+            solos cansados ajuda a proteger a água, o clima e a fauna local.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECNOLOGIA NO AGRO ==================== -->
+  <section class="secao" id="tecnologia">
+    <div class="container">
+      <h2 class="secao-titulo">Tecnologia: o Agro do Futuro</h2>
+      <p class="secao-intro">
+        A tecnologia é uma grande aliada da sustentabilidade. A chamada
+        "Agricultura de Precisão" e o "Agro 4.0" usam ferramentas modernas para
+        produzir mais gastando menos recursos.
+      </p>
+
+      <div class="cartoes">
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#128760;</div>
+          <h3>Drones e Satélites</h3>
+          <p>
+            Monitoram as lavouras do alto, identificando pragas, falta de água ou
+            doenças em pontos específicos, evitando o uso desnecessário de
+            produtos em toda a plantação.
+          </p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#129302;</div>
+          <h3>Inteligência Artificial</h3>
+          <p>
+            Ajuda a prever o clima, decidir o melhor momento de plantar e colher
+            e a analisar dados para aumentar a produtividade com menos desperdício.
+          </p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#128300;</div>
+          <h3>Sensores no Solo</h3>
+          <p>
+            Medem a umidade, a temperatura e os nutrientes da terra em tempo real,
+            permitindo irrigar e adubar apenas o necessário.
+          </p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao-icone" aria-hidden="true">&#9889;</div>
+          <h3>Energia Renovável</h3>
+          <p>
+            Painéis solares e biodigestores transformam o campo em produtor de
+            energia limpa, aproveitando até os resíduos dos animais e das plantas.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AGRO NO PARANÁ ==================== -->
+  <section class="secao secao-alternativa" id="parana">
+    <div class="container">
+      <h2 class="secao-titulo">O Agronegócio no Paraná</h2>
+      <p class="secao-intro">
+        O Paraná é um dos estados mais importantes para a agricultura brasileira.
+        A terra fértil, o clima favorável e a tradição no campo fazem do estado
+        um gigante da produção sustentável de alimentos.
+      </p>
+
+      <div class="destaques-parana">
+        <div class="destaque">
+          <h3>&#127806; Grãos</h3>
+          <p>
+            O Paraná é um dos maiores produtores de soja, milho e trigo do Brasil,
+            alimentando o país e exportando para o mundo todo.
+          </p>
+        </div>
+        <div class="destaque">
+          <h3>&#128020; Proteína Animal</h3>
+          <p>
+            Líder na produção de frango e forte na criação de suínos, o estado é
+            referência em qualidade e em bem-estar animal.
+          </p>
+        </div>
+        <div class="destaque">
+          <h3>&#129371; Cooperativismo</h3>
+          <p>
+            As cooperativas paranaenses unem pequenos e grandes produtores,
+            fortalecendo a agricultura familiar e o desenvolvimento das cidades.
+          </p>
+        </div>
+        <div class="destaque">
+          <h3>&#127793; Plantio Direto</h3>
+          <p>
+            O Paraná foi berço do plantio direto no Brasil, técnica que revolucionou
+            a conservação do solo e hoje é usada no mundo inteiro.
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="citacao">
+        "O campo e a cidade estão conectados: tudo o que comemos, vestimos e
+        usamos no dia a dia começa no trabalho de quem cuida da terra."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ==================== DADOS E CURIOSIDADES ==================== -->
+  <section class="secao" id="dados">
+    <div class="container">
+      <h2 class="secao-titulo">Dados e Curiosidades</h2>
+      <p class="secao-intro">
+        Números que mostram a importância de um agro forte e sustentável.
+        (Os contadores animam quando você rola a página — isso será feito no JavaScript!)
+      </p>
+
+      <div class="contadores">
+        <div class="contador">
+          <span class="contador-numero" data-alvo="27">0</span>
+          <span class="contador-simbolo">%</span>
+          <p class="contador-texto">do PIB do Brasil vem do agronegócio</p>
+        </div>
+        <div class="contador">
+          <span class="contador-numero" data-alvo="1">0</span>
+          <span class="contador-simbolo">º</span>
+          <p class="contador-texto">Paraná entre os maiores produtores de grãos</p>
+        </div>
+        <div class="contador">
+          <span class="contador-numero" data-alvo="70">0</span>
+          <span class="contador-simbolo">%</span>
+          <p class="contador-texto">dos alimentos vêm da agricultura familiar</p>
+        </div>
+        <div class="contador">
+          <span class="contador-numero" data-alvo="2026">0</span>
+          <span class="contador-simbolo"></span>
+          <p class="contador-texto">edição do Agrinho que estamos vivendo</p>
+        </div>
+      </div>
+
+      <div class="curiosidades">
+        <h3>Você sabia?</h3>
+        <ul class="lista-curiosidades">
+          <li>Uma única árvore pode absorver toneladas de gás carbônico ao longo da vida, ajudando a combater o
+            aquecimento global.</li>
+          <li>O solo saudável leva centenas de anos para se formar — por isso, cuidar dele é fundamental.</li>
+          <li>As abelhas são responsáveis pela polinização de grande parte dos alimentos que consumimos.</li>
+          <li>Reaproveitar restos de plantas e animais gera adubo natural e ainda produz energia limpa (biogás).</li>
+          <li>O Agrinho é o maior programa de responsabilidade social do Sistema FAEP/SENAR-PR, presente em escolas de
+            todo o Paraná.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUIZ (funcionará com JavaScript) ==================== -->
+  <section class="secao secao-alternativa" id="quiz">
+    <div class="container">
+      <h2 class="secao-titulo">Quiz: Teste seus Conhecimentos</h2>
+      <p class="secao-intro">
+        Responda às perguntas e descubra o quanto você aprendeu sobre o agro
+        sustentável! (O funcionamento será feito no JavaScript.)
+      </p>
+
+      <div class="quiz" id="quiz">
+        <div class="quiz-pergunta" id="quiz-pergunta">
+          <p id="pergunta-texto">Carregando pergunta...</p>
+          <div class="quiz-opcoes" id="quiz-opcoes">
+            <!-- As opções serão inseridas pelo JavaScript -->
+          </div>
+        </div>
+
+        <div class="quiz-rodape">
+          <p class="quiz-resultado" id="quiz-resultado"></p>
+          <button class="botao botao-principal" id="quiz-proxima">Próxima pergunta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTATO ==================== -->
+  <section class="secao" id="contato">
+    <div class="container">
+      <h2 class="secao-titulo">Fale Conosco</h2>
+      <p class="secao-intro">
+        Deixe sua mensagem, dúvida ou sugestão sobre o tema. (A validação do
+        formulário será feita no JavaScript.)
+      </p>
+
+      <form class="formulario" id="formulario-contato">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required />
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+        </div>
+
+        <button type="submit" class="botao botao-principal">Enviar mensagem</button>
+        <p class="formulario-aviso" id="formulario-aviso"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <div class="rodape-coluna">
+        <h3>Agro Forte, Futuro Sustentável</h3>
+        <p>
+          Site educativo produzido para o Concurso Agrinho 2026 do Paraná,
+          celebrando um agronegócio forte, moderno e comprometido com o meio
+          ambiente e as pessoas.
+        </p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#tema">O Tema</a></li>
+          <li><a href="#praticas">Práticas Sustentáveis</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="rodape-coluna">
+        <h3>Sobre o Projeto</h3>
+        <p>Programa Agrinho &mdash; Sistema FAEP/SENAR-PR</p>
+        <p>Paraná &mdash; Brasil</p>
+      </div>
+    </div>
+
+    <div class="rodape-final">
+      <p>&copy; 2026 &mdash; Projeto Agrinho. Feito com dedicação para um futuro mais sustentável. &#127793;</p>
+    </div>
+  </footer>
+
+  <!-- Botão para voltar ao topo (controlado pelo JavaScript) -->
+  <button class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">&#8679;</button>
+
+  <!-- Aqui vamos ligar o JavaScript que te enviarei depois -->
+  <script src="script.js"></script>
+</body>
+
+</html>
